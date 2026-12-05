@@ -9,7 +9,9 @@ Every photo in this folder shows up in the album at the bottom of the honeymoon 
 3. Pick the photos. If the phone asks about size, **Large** is plenty.
 4. Tap **Commit changes**.
 
-Photos are shown in file-name order, so camera names like IMG_1234.jpg stay in the order they were taken. JPG, PNG, WebP and HEIC all work. Videos are skipped.
+Photos and videos are shown in file-name order, so camera names like IMG_1234.jpg stay in the order they were taken. JPG, PNG, WebP and HEIC photos work, and so do MOV, MP4 and WebM videos.
+
+**Videos:** GitHub only accepts files up to 25 MB from the browser. That is roughly 10 to 15 seconds of 1080p video from an iPhone (less in 4K). Short clips work best. Trim longer ones in the Photos app first, or record them in 1080p.
 
 ## Captions (optional)
 
