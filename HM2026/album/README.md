@@ -1,0 +1,29 @@
+# Honeymoon photo album
+
+Every photo in this folder shows up in the album at the bottom of the honeymoon page. The album opens Sunday, December 13 at 6 AM Cancún time.
+
+## Add photos from your phone
+
+1. Open this folder on github.com in your phone's browser (not the GitHub app).
+2. Tap **Add file**, then **Upload files**.
+3. Pick the photos. If the phone asks about size, **Large** is plenty.
+4. Tap **Commit changes**.
+
+Photos are shown in file-name order, so camera names like IMG_1234.jpg stay in the order they were taken. JPG, PNG, WebP and HEIC all work. Videos are skipped.
+
+## Captions (optional)
+
+Add a file named `captions.txt` here with one line per photo:
+
+```
+IMG_1234.jpg | Our first sunset
+IMG_1301.jpg | The cenote
+```
+
+## Check it before she sees it
+
+Open the page with `?date=2026-12-13` on the end of the address to see the album and the final letter early. Do not send her that link.
+
+## The final letter
+
+The last love note lives in `HM2026/final-letter.txt`. Open it on github.com, tap the pencil, rewrite anything, and commit. Blank lines separate paragraphs. The first line can set the title, like `Title: To my wife`. A short last paragraph becomes the sign-off.
