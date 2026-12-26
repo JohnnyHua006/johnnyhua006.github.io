@@ -15,4 +15,4 @@ Optional captions go in `captions.txt` in the same folder, one per line: `IMG_12
 
 **Photos in the album folders are not locked.** This repository is public, so anyone who finds the folder can see them.
 
-**HEIC photos** do not show in most browsers. On the Windows computer, this makes a JPG next to every HEIC in a folder: `powershell -ExecutionPolicy Bypass -File heic-to-jpg.ps1 -Folder "C:\path\to\photos"`
+**HEIC photos** do not show in most browsers. Convert them first at https://johnnyhua006.github.io/heic-to-jpg/ (works on a phone too).

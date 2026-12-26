@@ -1,3 +1,4 @@
+# The web page in this folder does the same thing from any device: https://johnnyhua006.github.io/heic-to-jpg/
 # Turns every HEIC photo in a folder into a JPG next to it. The HEIC files are left alone.
 # The JPGs carry no location or camera details, so they are safe to post.
 param([Parameter(Mandatory = $true)][string]$Folder, [string]$Out = $Folder, [int]$MaxSide = 3000)
@@ -15,7 +16,8 @@ foreach ($p in $photos) {
     $img = New-Object Windows.Media.Imaging.TransformedBitmap $frame, (New-Object Windows.Media.ScaleTransform $k, $k)
     $enc = New-Object Windows.Media.Imaging.JpegBitmapEncoder
     $enc.QualityLevel = 90
-    $enc.Frames.Add([Windows.Media.Imaging.BitmapFrame]::Create($img, $null, $null, $frame.ColorContexts))
+    # Windows has already converted the colors to sRGB here, so do not attach the photo's own color profile.
+    $enc.Frames.Add([Windows.Media.Imaging.BitmapFrame]::Create($img))
     $to = [IO.File]::Create($jpg)
     $enc.Save($to)
     Write-Output "Made $($p.BaseName).jpg, $($img.PixelWidth) x $($img.PixelHeight)"
