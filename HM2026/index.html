@@ -267,6 +267,9 @@ footer:before{content:'';display:block;width:180px;height:11px;margin:0 auto 18p
    every photo in HM2026/album/ on GitHub. Captions are optional,
    one per line in album/captions.txt, like:
        IMG_1234.jpg | Our first sunset
+   The order of the lines is the order of the album. A file name
+   alone sets the order with no caption. Anything not listed
+   comes after, in file-name order.
 
    To preview a day before it arrives, add ?date=2026-12-13
    to the end of the address.
@@ -503,11 +506,17 @@ footer:before{content:'';display:block;width:180px;height:11px;margin:0 auto 18p
   var onPages = /github\.io$/i.test(location.hostname);
 
   function parseCaptions(txt) {
-    var map = {};
+    var map = {}, order = {}, n = 0;
     txt.replace(/\r\n?/g, '\n').split('\n').forEach(function (line) {
       var k = line.indexOf('|');
-      if (k > 0) map[line.slice(0, k).trim().toLowerCase()] = line.slice(k + 1).trim();
+      var name = (k < 0 ? line : line.slice(0, k)).trim().toLowerCase();
+      if (!name) return;
+      if (!(name in order)) order[name] = n++;
+      if (k > 0) map[name] = line.slice(k + 1).trim();
     });
+    // Listed photos follow the order of the file. The rest keep their file-name order after them.
+    var place = function (p) { var o = order[p.name.toLowerCase()]; return o === undefined ? n : o; };
+    photos.sort(function (a, b) { return place(a) - place(b); });
     return map;
   }
 
