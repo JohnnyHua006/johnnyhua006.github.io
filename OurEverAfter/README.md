@@ -14,3 +14,5 @@ Photos go in `albums/<trip>/`. On github.com in a phone browser: open the folder
 Optional captions go in `captions.txt` in the same folder, one per line: `IMG_1234.jpg | Our first sunset`
 
 **Photos in the album folders are not locked.** This repository is public, so anyone who finds the folder can see them.
+
+**HEIC photos** do not show in most browsers. On the Windows computer, this makes a JPG next to every HEIC in a folder: `powershell -ExecutionPolicy Bypass -File heic-to-jpg.ps1 -Folder "C:\path\to\photos"`
