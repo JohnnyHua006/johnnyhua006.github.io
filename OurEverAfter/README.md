@@ -4,6 +4,7 @@
 
 - **Change something:** edit `src/`, run `node build.mjs`, commit `index.html`.
 - **Add a trip:** copy a file in `src/trips/`, change it, run `node build.mjs`.
+- **Banner:** the hub shows the drawing for whichever trip is next. Each new destination needs its own drawing in `ART` in `src/app.js`, named by `art` in the trip file. Without one, the banner is a plain sunset sky.
 - **Lost `src/`?** Put the password in `src/password.txt` and run `node build.mjs --unpack`.
 - **Do not edit `index.html` by hand.** The page around the lock is `shell.html`.
 
