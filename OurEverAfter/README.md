@@ -1,0 +1,16 @@
+# Our Ever After
+
+`index.html` is a locked page. It is built from `src/`, which stays on the computer and is never committed.
+
+- **Change something:** edit `src/`, run `node build.mjs`, commit `index.html`.
+- **Add a trip:** copy a file in `src/trips/`, change it, run `node build.mjs`.
+- **Lost `src/`?** Put the password in `src/password.txt` and run `node build.mjs --unpack`.
+- **Do not edit `index.html` by hand.** The page around the lock is `shell.html`.
+
+## Photo albums
+
+Photos go in `albums/<trip>/`. On github.com in a phone browser: open the folder, **Add file**, **Upload files**, **Commit changes**. JPG is safest. Videos have to be under 25 MB.
+
+Optional captions go in `captions.txt` in the same folder, one per line: `IMG_1234.jpg | Our first sunset`
+
+**Photos in the album folders are not locked.** This repository is public, so anyone who finds the folder can see them.

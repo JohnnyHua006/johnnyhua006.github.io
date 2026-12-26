@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#241A2E">
+<meta name="robots" content="noindex, nofollow">
+<title>Our Ever After</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23241A2E'/%3E%3Cpath d='M16 25C9 20 6 16.500 6 12.700A4.700 4.700 0 0 1 16 10.500 4.700 4.700 0 0 1 26 12.700C26 16.500 23 20 16 25z' fill='%23E7C98F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+.lock{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;color:#FBF1E2;font:400 16px/1.6 'Jost',system-ui,sans-serif;background:linear-gradient(180deg,#1E1730,#4A2A45 62%,#8C4A4A)}
+.lock[hidden]{display:none}
+.lock form{width:100%;max-width:330px;text-align:center}
+.lock h1{font:500 clamp(2.9rem,13vw,3.7rem)/1 'Cormorant Garamond',Georgia,serif;margin:0 0 14px}
+.lock p{margin:0 0 30px;font:italic 400 1.25rem/1.4 'Cormorant Garamond',Georgia,serif;color:#F0D9B8}
+.lock input{width:100%;height:56px;text-align:center;font:500 1.4rem/1 'Jost',system-ui,sans-serif;letter-spacing:.4em;padding-left:.4em;color:#FFF8EC;background:rgba(255,255,255,.09);border:1px solid rgba(240,217,184,.5);border-radius:4px}
+.lock input::placeholder{color:rgba(251,241,226,.55)}
+.lock button{width:100%;height:52px;margin-top:12px;border:0;border-radius:4px;background:#E7C98F;color:#2B1B2A;font:500 1rem/1 'Jost',system-ui,sans-serif;cursor:pointer}
+.lock button:disabled{opacity:.6}
+.lock :focus-visible{outline:2px solid #FFF1D6;outline-offset:3px}
+.lock output{display:block;min-height:1.6em;margin-top:14px;color:#FFD9C9}
+.lock .no{animation:no .35s}
+@keyframes no{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+@media(prefers-reduced-motion:reduce){.lock .no{animation:none}}
+</style>
+</head>
+<body>
+<main class="lock" id="lock" hidden>
+  <form id="lock-form">
+    <h1>Our Ever After</h1>
+    <p>Every place we go, together.</p>
+    <input id="pw" type="password" inputmode="numeric" autocomplete="current-password" aria-label="Password" placeholder="••••••">
+    <button>Open</button>
+    <output id="lock-msg" role="status"></output>
+  </form>
+</main>
+<div id="app"></div>
+<noscript>This page needs JavaScript to open.</noscript>
+<script type="application/json" id="vault">__VAULT__</script>
+<script>
+(function () {
+  var V = JSON.parse(document.getElementById('vault').textContent);
+  var NAME = 'oea_key', DAYS = 400;
+  var DIR = location.pathname.replace(/[^\/]*$/, '');
+  var lock = document.getElementById('lock'), form = document.getElementById('lock-form');
+  var input = document.getElementById('pw'), msg = document.getElementById('lock-msg'), btn = form.querySelector('button');
+
+  function bytes(b64) { var s = atob(b64), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+  function b64(u) { return btoa(String.fromCharCode.apply(null, u)); }
+
+  /* The cookie holds the unlocked key, never the password. Safari limits how
+     long it keeps cookies set by a page, so localStorage keeps a second copy. */
+  function setCookie(v, age) {
+    document.cookie = NAME + '=' + encodeURIComponent(v) + '; path=' + DIR + '; max-age=' + age + '; SameSite=Strict' + (location.protocol === 'https:' ? '; Secure' : '');
+  }
+  function remember(k) { setCookie(k, DAYS * 86400); try { localStorage.setItem(NAME, k); } catch (e) {} }
+  function forget() { setCookie('', 0); try { localStorage.removeItem(NAME); } catch (e) {} }
+  function remembered() {
+    var m = document.cookie.match(new RegExp('(?:^|; )' + NAME + '=([^;]+)'));
+    if (m) return decodeURIComponent(m[1]);
+    try { return localStorage.getItem(NAME); } catch (e) { return null; }
+  }
+
+  async function open(raw) {
+    var key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(V.iv) }, key, bytes(V.data));
+    var text = await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    return JSON.parse(text);
+  }
+  async function derive(pw) {
+    var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+    return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(V.salt), iterations: V.iter }, base, 256));
+  }
+  function start(files) {
+    lock.remove();
+    var st = document.createElement('style'); st.textContent = files['app.css']; document.head.appendChild(st);
+    window.OEA = { trips: [], lock: function () { forget(); location.href = DIR; } };
+    Object.keys(files).filter(function (f) { return /^trips\//.test(f); }).concat('app.js').forEach(function (f) {
+      var s = document.createElement('script'); s.textContent = files[f] + '\n//# sourceURL=' + f; document.body.appendChild(s);
+    });
+  }
+  function ask() { lock.hidden = false; input.focus(); }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var pw = input.value.trim();
+    if (!pw) return;
+    if (!window.crypto || !crypto.subtle || !window.DecompressionStream) { msg.textContent = 'This browser is too old to open the page. Please update it.'; return; }
+    btn.disabled = true; msg.textContent = 'Opening...'; input.classList.remove('no');
+    var raw, files;
+    try { raw = await derive(pw); files = await open(raw); }
+    catch (err) {
+      btn.disabled = false; msg.textContent = 'That is not it. Try again.';
+      input.value = ''; input.classList.add('no'); input.focus(); return;
+    }
+    remember(b64(raw)); start(files);
+  });
+
+  var k = remembered();
+  if (!k) return ask();
+  (async function () {
+    var files;
+    try { files = await open(bytes(k)); } catch (e) { forget(); return ask(); }
+    remember(k); start(files);
+  })();
+})();
+</script>
+</body>
+</html>

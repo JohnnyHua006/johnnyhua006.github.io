@@ -548,6 +548,12 @@ footer:before{content:'';display:block;width:180px;height:11px;margin:0 auto 18p
     });
   }
 
+  // A link straight to #album arrives while the section is still hidden, so go there now.
+  if (location.hash === '#album') {
+    var goAlbum = function () { albumSec.scrollIntoView({ behavior: 'instant' }); };
+    goAlbum();
+    window.addEventListener('load', function () { setTimeout(goAlbum, 60); });
+  }
   albumStatus.textContent = 'Opening the album…';
   fetch('https://api.github.com/repos/' + REPO + '/contents/' + ALBUM_DIR + '?ref=' + BRANCH, { headers: { Accept: 'application/vnd.github+json' } })
     .then(function (r) { if (r.status === 404) return []; if (!r.ok) throw new Error(r.status); return r.json(); })
