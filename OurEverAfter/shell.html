@@ -80,7 +80,7 @@ body{margin:0}
     lock.remove();
     var st = document.createElement('style'); st.textContent = files['app.css']; document.head.appendChild(st);
     window.OEA = { trips: [], lock: function () { forget(); location.href = DIR; } };
-    Object.keys(files).filter(function (f) { return /^trips\//.test(f); }).concat('app.js').forEach(function (f) {
+    Object.keys(files).filter(function (f) { return /^trips\//.test(f); }).concat('sync.js', 'app.js').forEach(function (f) {
       var s = document.createElement('script'); s.textContent = files[f] + '\n//# sourceURL=' + f; document.body.appendChild(s);
     });
   }

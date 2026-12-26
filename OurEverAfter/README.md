@@ -8,6 +8,14 @@
 - **Lost `src/`?** Put the password in `src/password.txt` and run `node build.mjs --unpack`.
 - **Do not edit `index.html` by hand.** The page around the lock is `shell.html`.
 
+## Shared notes
+
+Notes, ticks and added places save by themselves to Firebase (Firestore, free plan) and show up on both phones. They are encrypted before they leave the phone.
+
+- The code and its key are in `src/sync.js`. **Never change or lose that key,** or the saved notes cannot be read. `--unpack` brings it back.
+- The access rules are in `src/firestore.rules`. Paste them in the Firebase console under Firestore, **Rules**.
+- Anyone who has the page password can read and change the notes.
+
 ## Photo albums
 
 Photos go in `albums/<trip>/`. On github.com in a phone browser: open the folder, **Add file**, **Upload files**, **Commit changes**. JPG is safest. Videos have to be under 25 MB.

@@ -40,7 +40,7 @@ if (process.argv.includes('--unpack')) {
 }
 
 const files = {};
-for (const f of ['app.css', 'app.js']) files[f] = fs.readFileSync(at('src', f), 'utf8');
+for (const f of ['app.css', 'app.js', 'sync.js', 'firestore.rules']) files[f] = fs.readFileSync(at('src', f), 'utf8');
 for (const f of fs.readdirSync(at('src', 'trips')).filter(f => f.endsWith('.js')).sort())
   files['trips/' + f] = fs.readFileSync(at('src', 'trips', f), 'utf8');
 
