@@ -15,7 +15,8 @@ Notes, ticks and added places save by themselves to Firebase (Firestore, free pl
 - The code and its key are in `src/sync.js`. **Never change or lose that key,** or the saved notes cannot be read. `--unpack` brings it back.
 - The access rules are in `src/firestore.rules`. Paste them in the Firebase console under Firestore, **Rules**.
 - Anyone who has the page password can read and change the notes.
-- **Make our notes part of the page:** `node notes.mjs hong-kong` prints everything we typed, ticked and added. Work it into `src/trips/`, publish, then remove the added copies on the page. Ids that start with `x-` are places, `y-` are stops in a day, `z-` are list items, and `d-` is a day we picked for a place.
+- **Make our notes part of the page:** `node notes.mjs hong-kong` prints everything we typed, ticked and added. Work it into `src/trips/`, publish, then remove the added copies on the page. Ids that start with `x-` are places, `y-` are stops in a day, `z-` are list items, and `d-` is a day we picked for a place, and `m-` is a stop we moved or marked as a must or optional. After publishing, `node notes.mjs --clear hong-kong list.json` clears the copies that are now in the page.
+- **Stops in a day** can have a fifth part in the trip file: `'must'`, `'opt'`, or `'lock'` for things that cannot be moved on the page.
 - **Testing on this computer saves to the real notes.** Use `node notes.mjs --check` for a safe test.
 
 ## Map
