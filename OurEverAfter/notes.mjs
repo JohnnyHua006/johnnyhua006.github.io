@@ -32,7 +32,7 @@ if (arg === '--check') {
     t.mem[k] = null; t.s.changed(k);
   }
   await t.s.now(); const u = open(process.argv[3], {}, true); await u.s.now();
-  for (const k of Object.keys(want)) console.log(u.mem[k] === null ? 'cleared' : 'STILL THERE', k);
+  for (const k of Object.keys(want)) console.log(!u.said.includes('ok') ? 'could not check' : u.mem[k] == null ? 'cleared' : 'STILL THERE', k);
 } else {
   const t = open(arg || 'hong-kong', {}, true); await t.s.now();
   console.log(t.said.join(), JSON.stringify(Object.fromEntries(Object.entries(t.mem).filter(([, v]) => v !== null).map(([k, v]) => [k, { is: v, changed: t.s.when(k) ? new Date(t.s.when(k)).toLocaleString('en-US') : 'unknown' }])), null, 1));
