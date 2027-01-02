@@ -1,10 +1,11 @@
-/* Locks everything in src/ into index.html.
+/* Locks everything in src/ into index.html, and each trip into its own folder, like hong-kong/2027/.
      node build.mjs            build
      node build.mjs --unpack   get src/ back out of index.html (needs src/password.txt)
    AES-256-GCM, key from PBKDF2-SHA256. The salt is kept between builds so a
    phone that is already remembered stays remembered after an update. */
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -44,10 +45,30 @@ for (const f of ['app.css', 'app.js', 'sync.js', 'firestore.rules']) files[f] = 
 for (const f of fs.readdirSync(at('src', 'trips')).filter(f => f.endsWith('.js')).sort())
   files['trips/' + f] = fs.readFileSync(at('src', 'trips', f), 'utf8');
 
+/* which trips have a page of their own, and where */
+const pages = [], ids = new Set();
+for (const f of Object.keys(files).filter(f => f.startsWith('trips/'))) {
+  const box = vm.createContext({ OEA: { trips: [] } });
+  vm.runInContext(files[f], box, { filename: f });
+  for (const t of box.OEA.trips) {
+    if (ids.has(t.id)) { console.error('Two trips have the id', t.id); process.exit(1); }
+    ids.add(t.id);
+    if (!t.sections) continue;
+    if (!/^[a-z0-9-]+\/\d{4}$/.test(t.path || '') || pages.some(p => p.path === t.path)) { console.error(f, 'needs its own path, like hong-kong/2027'); process.exit(1); }
+    pages.push({ path: t.path, file: f });
+  }
+}
+
 const salt = prev ? Buffer.from(prev.salt, 'base64') : crypto.randomBytes(16);
-const iv = crypto.randomBytes(12);
-const c = crypto.createCipheriv('aes-256-gcm', derive(salt, ITER), iv);
-const data = Buffer.concat([c.update(zlib.gzipSync(JSON.stringify(files), { level: 9 })), c.final(), c.getAuthTag()]);
-const vault = JSON.stringify({ iter: ITER, salt: salt.toString('base64'), iv: iv.toString('base64'), data: data.toString('base64') });
-fs.writeFileSync(at('index.html'), fs.readFileSync(at('shell.html'), 'utf8').replace('__VAULT__', () => vault));
-console.log('Locked', Object.keys(files).length, 'files into index.html,', Math.round(fs.statSync(at('index.html')).size / 1024), 'KB');
+const key = derive(salt, ITER), shell = fs.readFileSync(at('shell.html'), 'utf8');
+function lock(dir, what) {
+  const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', key, iv);
+  const data = Buffer.concat([c.update(zlib.gzipSync(JSON.stringify(what), { level: 9 })), c.final(), c.getAuthTag()]);
+  const vault = JSON.stringify({ iter: ITER, salt: salt.toString('base64'), iv: iv.toString('base64'), data: data.toString('base64') });
+  const out = at(dir, 'index.html');
+  fs.mkdirSync(at(dir), { recursive: true });
+  fs.writeFileSync(out, shell.replace('__ROOT__', dir ? '../../' : './').replace('__HERE__', dir).replace('__VAULT__', () => vault));
+  console.log('Locked', Object.keys(what).length, 'files into', (dir ? dir + '/' : '') + 'index.html,', Math.round(fs.statSync(out).size / 1024), 'KB');
+}
+lock('', files); // the hub holds everything, so --unpack can bring all of src/ back
+for (const p of pages) lock(p.path, { 'app.css': files['app.css'], 'app.js': files['app.js'], 'sync.js': files['sync.js'], [p.file]: files[p.file] });

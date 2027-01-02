@@ -46,7 +46,8 @@ body{margin:0}
 (function () {
   var V = JSON.parse(document.getElementById('vault').textContent);
   var NAME = 'oea_key', DAYS = 400;
-  var DIR = location.pathname.replace(/[^\/]*$/, '');
+  /* the hub's folder, also from inside a trip's folder, so one login opens everything */
+  var DIR = new URL('__ROOT__', location.href).pathname;
   var lock = document.getElementById('lock'), form = document.getElementById('lock-form');
   var input = document.getElementById('pw'), msg = document.getElementById('lock-msg'), btn = form.querySelector('button');
 
@@ -79,7 +80,7 @@ body{margin:0}
   function start(files) {
     lock.remove();
     var st = document.createElement('style'); st.textContent = files['app.css']; document.head.appendChild(st);
-    window.OEA = { trips: [], lock: function () { forget(); location.href = DIR; } };
+    window.OEA = { trips: [], root: DIR, here: '__HERE__', lock: function () { forget(); location.href = DIR; } };
     Object.keys(files).filter(function (f) { return /^trips\//.test(f); }).concat('sync.js', 'app.js').forEach(function (f) {
       var s = document.createElement('script'); s.textContent = files[f] + '\n//# sourceURL=' + f; document.body.appendChild(s);
     });
