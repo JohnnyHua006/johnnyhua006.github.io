@@ -13,20 +13,20 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0}
-.lock{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;color:#FBF1E2;font:400 16px/1.6 'Jost',system-ui,sans-serif;background:linear-gradient(180deg,#1E1730,#4A2A45 62%,#8C4A4A)}
-.lock[hidden]{display:none}
-.lock form{width:100%;max-width:330px;text-align:center}
-.lock h1{font:500 clamp(2.9rem,13vw,3.7rem)/1 'Cormorant Garamond',Georgia,serif;margin:0 0 14px}
-.lock p{margin:0 0 30px;font:italic 400 1.25rem/1.4 'Cormorant Garamond',Georgia,serif;color:#F0D9B8}
-.lock input{width:100%;height:56px;text-align:center;font:500 1.4rem/1 'Jost',system-ui,sans-serif;letter-spacing:.4em;padding-left:.4em;color:#FFF8EC;background:rgba(255,255,255,.09);border:1px solid rgba(240,217,184,.5);border-radius:4px}
-.lock input::placeholder{color:rgba(251,241,226,.55)}
-.lock button{width:100%;height:52px;margin-top:12px;border:0;border-radius:4px;background:#E7C98F;color:#2B1B2A;font:500 1rem/1 'Jost',system-ui,sans-serif;cursor:pointer}
-.lock button:disabled{opacity:.6}
-.lock :focus-visible{outline:2px solid #FFF1D6;outline-offset:3px}
-.lock output{display:block;min-height:1.6em;margin-top:14px;color:#FFD9C9}
-.lock .no{animation:no .35s}
+main.lock{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;color:#FBF1E2;font:400 16px/1.6 'Jost',system-ui,sans-serif;background:linear-gradient(180deg,#1E1730,#4A2A45 62%,#8C4A4A)}
+main.lock[hidden]{display:none}
+main.lock form{width:100%;max-width:330px;text-align:center}
+main.lock h1{font:500 clamp(2.9rem,13vw,3.7rem)/1 'Cormorant Garamond',Georgia,serif;margin:0 0 14px}
+main.lock p{margin:0 0 30px;font:italic 400 1.25rem/1.4 'Cormorant Garamond',Georgia,serif;color:#F0D9B8}
+main.lock input{width:100%;height:56px;text-align:center;font:500 1.4rem/1 'Jost',system-ui,sans-serif;letter-spacing:.4em;padding-left:.4em;color:#FFF8EC;background:rgba(255,255,255,.09);border:1px solid rgba(240,217,184,.5);border-radius:4px}
+main.lock input::placeholder{color:rgba(251,241,226,.55)}
+main.lock button{width:100%;height:52px;margin-top:12px;border:0;border-radius:4px;background:#E7C98F;color:#2B1B2A;font:500 1rem/1 'Jost',system-ui,sans-serif;cursor:pointer}
+main.lock button:disabled{opacity:.6}
+main.lock :focus-visible{outline:2px solid #FFF1D6;outline-offset:3px}
+main.lock output{display:block;min-height:1.6em;margin-top:14px;color:#FFD9C9}
+main.lock .no{animation:no .35s}
 @keyframes no{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
-@media(prefers-reduced-motion:reduce){.lock .no{animation:none}}
+@media(prefers-reduced-motion:reduce){main.lock .no{animation:none}}
 </style>
 </head>
 <body>
