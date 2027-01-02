@@ -4,6 +4,8 @@
 
 - **Change something:** edit `src/`, run `node build.mjs`, commit every `index.html` it lists.
 - **Add a trip:** copy a file in `src/trips/`, give it its own `path` (like `japan/2027`) and a new `id` (like `japan-2027`), change the rest, run `node build.mjs`. The `id` names the saved notes, so never change it after a trip is published. Hong Kong 2027 keeps the older id `hong-kong`.
+- **Still deciding on a trip?** Give it `versions`, like `src/trips/2027-japan.js`: a list of named days, and which days each choice of dates and length uses. The page then shows tabs. Marks and notes follow a day into every version, so never rename a day after publishing. Which tab is open is only remembered on each phone.
+- **On the hub,** the next trip is the main one. Later trips show under Future trips and move up by themselves.
 - **Banner:** the hub shows the drawing for whichever trip is next. Each new destination needs its own drawing in `ART` in `src/app.js`, named by `art` in the trip file. Without one, the banner is a plain sunset sky.
 - **Lost `src/`?** Put the password in `src/password.txt` and run `node build.mjs --unpack`.
 - **Do not edit any `index.html` by hand.** The page around the lock is `shell.html`.
